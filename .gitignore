@@ -1,0 +1,13 @@
+# Maven build output
+target/
+
+# VS Code settings
+.vscode/
+
+# Eclipse files
+.classpath
+.project
+.settings/
+
+# Logs
+*.log
