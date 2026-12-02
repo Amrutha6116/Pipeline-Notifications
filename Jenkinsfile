@@ -22,11 +22,49 @@ pipeline {
 
     post {
         success {
-            echo 'SUCCESS: Project built successfully!'
+            emailext(
+                to: '1sj24cs011@gmail.com',
+                subject: "SUCCESS: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
+                body: """
+Hello Developer,
+
+Your Jenkins build completed successfully!
+
+Project Name: ${env.JOB_NAME}
+Build Number: ${env.BUILD_NUMBER}
+Build Status: SUCCESS
+Build Duration: ${currentBuild.durationString}
+Build URL: ${env.BUILD_URL}
+Console Output: ${env.BUILD_URL}console
+
+Regards,
+Jenkins Pipeline Notifications
+"""
+            )
         }
 
         failure {
-            echo 'FAILURE: Project build failed!'
+            emailext(
+                to: '1sj24cs011@gmail.com',
+                subject: "FAILURE: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
+                body: """
+Hello Developer,
+
+Your Jenkins build has FAILED.
+
+Project Name: ${env.JOB_NAME}
+Build Number: ${env.BUILD_NUMBER}
+Build Status: FAILURE
+Build Duration: ${currentBuild.durationString}
+Build URL: ${env.BUILD_URL}
+Console Output: ${env.BUILD_URL}console
+
+Please check the Jenkins console output for error details.
+
+Regards,
+Jenkins Pipeline Notifications
+"""
+            )
         }
 
         always {
